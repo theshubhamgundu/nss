@@ -87,27 +87,101 @@ export default function AdminPage() {
     setRegistrations([]);
   }
 
-  function downloadCsv() {
-    const headers = ["Name", "Contact", "Email", "Branch", "Section", "Year", "UTR ID", "Payment Amount", "Payment Status", "Screenshot Path", "Submitted"];
-    const rows = registrations.map((registration) => [
-      registration.name,
-      registration.contact_number,
-      registration.email,
-      registration.branch,
-      registration.section,
-      registration.year,
-      registration.utr_id,
-      registration.payment_amount,
-      registration.payment_status,
-      registration.payment_screenshot_path,
-      new Date(registration.created_at).toLocaleString(),
-    ]);
-    const escapeCell = (value: string | number) => `"${String(value).replace(/"/g, '""')}"`;
-    const csv = [headers, ...rows].map((row) => row.map(escapeCell).join(",")).join("\n");
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  async function downloadExcel() {
+    const ExcelJS = (await import("exceljs")).default;
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet("Registrations");
+
+    const headers = [
+      "Name",
+      "Contact",
+      "Email",
+      "Branch",
+      "Section",
+      "Year",
+      "UTR ID",
+      "Payment Amount",
+      "Payment Status",
+      "Screenshot Path",
+      "Submitted",
+    ];
+    const colCount = headers.length;
+
+    const titleRow = sheet.addRow(["VIGNAN NSS — Parliament 2K26"]);
+    sheet.mergeCells(1, 1, 1, colCount);
+    titleRow.getCell(1).font = { name: "Calibri", size: 13, bold: true };
+
+    const unitRow = sheet.addRow(["Vignan Institute of Technology and Science — NSS Unit"]);
+    sheet.mergeCells(2, 1, 2, colCount);
+    unitRow.getCell(1).font = { name: "Calibri", size: 10, color: { argb: "FF555555" } };
+
+    sheet.addRow([]);
+
+    const headerRow = sheet.addRow(headers);
+    headerRow.eachCell((cell) => {
+      cell.font = { name: "Calibri", size: 10, bold: true };
+      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF1F3F5" } };
+      cell.border = { bottom: { style: "thin", color: { argb: "FFD0D7DE" } } };
+    });
+
+    for (const registration of registrations) {
+      const dataRow = sheet.addRow([
+        registration.name,
+        registration.contact_number,
+        registration.email,
+        registration.branch,
+        registration.section,
+        registration.year,
+        registration.utr_id,
+        registration.payment_amount,
+        registration.payment_status,
+        registration.payment_screenshot_path,
+        new Date(registration.created_at).toLocaleString(),
+      ]);
+      dataRow.eachCell((cell) => {
+        cell.font = { name: "Calibri", size: 10 };
+      });
+    }
+
+    sheet.columns = [
+      { width: 22 },
+      { width: 15 },
+      { width: 26 },
+      { width: 14 },
+      { width: 10 },
+      { width: 12 },
+      { width: 22 },
+      { width: 16 },
+      { width: 15 },
+      { width: 34 },
+      { width: 22 },
+    ];
+
+    sheet.addRow([]);
+
+    const disclaimerText =
+      "This spreadsheet is a system-generated export reflecting the information available at the time of generation. The contents represent a snapshot of the source records and may be subject to subsequent updates or revisions. The underlying application infrastructure, data processing, storage, and export mechanisms are managed and maintained by Shubsss Agency. For technical enquiries, data discrepancies, system-related clarifications, or further information regarding the technology and its maintenance, please visit https://shubhamgundu.in/ or contact us via email at queries@shubhamgundu.in. The information contained herein should be utilized in accordance with its intended administrative and operational purposes.";
+
+    const footerRow = sheet.addRow([disclaimerText]);
+    const footerRowIndex = footerRow.number;
+    sheet.mergeCells(footerRowIndex, 1, footerRowIndex, colCount);
+    footerRow.height = 56;
+
+    for (let col = 1; col <= colCount; col++) {
+      const cell = footerRow.getCell(col);
+      cell.font = { name: "Calibri", size: 9, bold: false, color: { argb: "FF808080" } };
+      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8F9FA" } };
+      cell.alignment = { wrapText: true, horizontal: "left", vertical: "middle" };
+      cell.border = { top: { style: "thin", color: { argb: "FFD0D7DE" } } };
+    }
+
+    const buffer = await workbook.xlsx.writeBuffer();
+    const url = URL.createObjectURL(
+      new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" })
+    );
     const link = document.createElement("a");
     link.href = url;
-    link.download = `parliament-2k26-registrations-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `parliament-2k26-registrations-${new Date().toISOString().slice(0, 10)}.xlsx`;
     link.click();
     URL.revokeObjectURL(url);
   }
@@ -134,7 +208,7 @@ export default function AdminPage() {
     <main className="admin-page">
       <ResolveHeroBackground />
       <div className="admin-shell">
-        <div className="admin-toolbar"><div><p className="section-label">Parliament 2K26</p><h1>Registrations.</h1></div><div className="admin-actions"><button className="admin-download" onClick={downloadCsv} disabled={!registrations.length}>Download CSV</button><button className="admin-signout" onClick={signOut}>Sign out</button></div></div>
+        <div className="admin-toolbar"><div><p className="section-label">Parliament 2K26</p><h1>Registrations.</h1></div><div className="admin-actions"><button className="admin-download" onClick={downloadExcel} disabled={!registrations.length}>Download Excel</button><button className="admin-signout" onClick={signOut}>Sign out</button></div></div>
         {error && <p className="registration-error">{error}</p>}
         {loading ? <p>Loading registrations...</p> : (
           <div className="admin-table-wrap">
