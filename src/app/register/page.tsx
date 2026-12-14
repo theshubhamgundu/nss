@@ -55,7 +55,7 @@ export default function RegisterPage() {
         section: formData.get("section"),
         year: formData.get("year"),
         payment_screenshot_path: filePath,
-        payment_amount: 100,
+        payment_amount: 50,
         payment_status: "submitted",
       });
       if (registration.error) {
@@ -82,13 +82,13 @@ export default function RegisterPage() {
           <p>Raise your voice, make your argument count, and take your place in the house.</p>
         </div>
 
-        <div className="register-layout">
+        <div className={submitted ? "register-layout register-layout--submitted" : "register-layout"}>
           {submitted ? (
             <div className="registration-success">
               <p className="section-label">Registration complete</p>
               <h2>You&apos;re in the <em>house.</em></h2>
               <p>Your registration has been submitted successfully. Join the WhatsApp group for further updates.</p>
-              <a className="shiny-cta whatsapp-button" href="https://chat.whatsapp.com/HJ47Q80rsv570ZCQUOTZKx" target="_blank" rel="noreferrer">
+              <a className="shiny-cta whatsapp-button" href="https://chat.whatsapp.com/HJ47Q80rsv570ZCQUOTZKx?s=cl&p=a&iam=2" target="_blank" rel="noreferrer">
                 <span>Join WhatsApp group <b>↗</b></span>
               </a>
             </div>
@@ -146,17 +146,19 @@ export default function RegisterPage() {
           </form>
           )}
 
-          <aside className="payment-card">
-            <p className="section-label">Complete your registration</p>
-            <h2>Registration fee<br /><em>₹100</em></h2>
-            <p>Scan the QR code or pay using the UPI ID below.</p>
-            <img className="registration-qr" src="/qr.jpeg" alt="Registration payment QR code" />
-            <p className="upi-label">UPI ID</p>
-            <strong className="upi-id">cnithinreddy07@okicici</strong>
-            <a className="shiny-cta upi-button" href="upi://pay?pa=cnithinreddy07%40okicici&pn=Parliament%202K26&am=100&cu=INR">
-              <span>Pay ₹100 with UPI <b>↗</b></span>
-            </a>
-          </aside>
+          {!submitted && (
+            <aside className="payment-card">
+              <p className="section-label">Complete your registration</p>
+              <h2>Registration fee<br /><em>₹50</em></h2>
+              <p>Scan the QR code or pay using the UPI ID below.</p>
+              <img className="registration-qr" src="/qr.jpeg" alt="Registration payment QR code" />
+              <p className="upi-label">UPI ID</p>
+              <strong className="upi-id">cnithinreddy07@okicici</strong>
+              <a className="shiny-cta upi-button" href="upi://pay?pa=cnithinreddy07%40okicici&pn=Parliament%202K26&am=50&cu=INR">
+                <span>Pay ₹50 with UPI <b>↗</b></span>
+              </a>
+            </aside>
+          )}
         </div>
       </div>
     </main>

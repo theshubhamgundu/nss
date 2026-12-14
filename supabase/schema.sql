@@ -9,7 +9,7 @@ create table if not exists public.registrations (
   section text not null,
   year text not null,
   payment_screenshot_path text not null,
-  payment_amount integer not null default 100 check (payment_amount = 100),
+  payment_amount integer not null default 50 check (payment_amount = 50),
   payment_status text not null default 'submitted'
     check (payment_status in ('submitted', 'verified', 'rejected')),
   created_at timestamptz not null default now()
@@ -20,13 +20,17 @@ create index if not exists registrations_created_at_idx
 
 alter table public.registrations enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant insert on public.registrations to anon, authenticated;
+grant select on public.registrations to authenticated;
+
 drop policy if exists "Anyone can submit registrations" on public.registrations;
 create policy "Anyone can submit registrations"
   on public.registrations
   for insert
   to anon, authenticated
   with check (
-    payment_amount = 100
+    payment_amount = 50
     and payment_status = 'submitted'
   );
 

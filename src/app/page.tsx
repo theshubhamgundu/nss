@@ -2,15 +2,13 @@ import ResolveHeroBackground from "@/components/ResolveHeroBackground";
 import ShinyButton from "@/components/ShinyButton";
 
 const teams = [
-  ["Ruling Party", "SEATS", "Present and defend the Digital Youth Protection Bill, with the objective of getting the bill passed.", "🏛️"],
-  ["Opposition Party", "SEATS", "Challenge and oppose the bill, with the objective of preventing it from being passed.", "⚖️"],
-  ["Independent Candidates", "SEATS", "Present alternative viewpoints, solutions and amendments to the proposed bill.", "🕊️"],
+  ["Ruling Party", "25 SEATS", "Present and defend the Digital Youth Protection and Responsible Social Media Regulation Bill, 2026, with the objective of getting the bill passed.", "🏛️"],
+  ["Opposition Party", "25 SEATS", "Challenge and oppose the bill, with the objective of preventing it from being passed.", "⚖️"],
+  ["Independent Candidates", "10 SEATS", "Present alternative viewpoints, solutions and amendments to the proposed bill.", "🕊️"],
 ];
 
 const sessions = [
-  ["Session 1", "9:00 AM – 10:30 AM", "Access, Age Limits & Platform Regulation"],
-  ["Session 2", "11:00 AM – 12:30 PM", "Harmful Content, Deepfakes & Misinformation"],
-  ["Session 3", "1:00 PM – 2:30 PM", "Freedom of Expression, Economy & The Way Forward"],
+  ["Session 1", "1:30 PM – 3:30 PM", "Debate, discussion and final decisions"],
 ];
 
 export default function Home() {
@@ -35,12 +33,12 @@ export default function Home() {
         </div>
         <div className="event-marquee" aria-label="Parliament event highlights">
           <div className="event-marquee-track">
-            <span>Digital Youth Protection Bill</span><b>★</b>
+            <span>The Digital Youth Protection and Responsible Social Media Regulation Bill, 2026</span><b>★</b>
             <span>Debate</span><b>★</b>
             <span>Discuss</span><b>★</b>
             <span>Decide</span><b>★</b>
             <span>Vignan NSS Unit</span><b>★</b>
-            <span>Digital Youth Protection Bill</span><b>★</b>
+            <span>The Digital Youth Protection and Responsible Social Media Regulation Bill, 2026</span><b>★</b>
             <span>Debate</span><b>★</b>
             <span>Discuss</span><b>★</b>
             <span>Decide</span><b>★</b>
@@ -53,24 +51,24 @@ export default function Home() {
         <h2>Freedom to Scroll<br /><em>or Right to be Protected?</em></h2>
         <div className="motion-card">
           <span className="motion-label">Motion</span>
-          <h3>“The Digital Youth Protection Bill, 2026”</h3>
+          <h3>“The Digital Youth Protection and Responsible Social Media Regulation Bill, 2026”</h3>
           <p>Should India introduce stricter age-based regulation of social media platforms while preserving freedom of expression and digital rights?</p>
         </div>
         <div className="details-row">
           <div className="detail-card">
             <img src="/calendar-animation.svg" alt="" />
             <span>Date</span>
-            <strong>TBA</strong>
+            <strong>18 December 2026</strong>
           </div>
           <div className="detail-card">
-            <img src="/location-pin.svg" alt="" />
-            <span>Venue</span>
-            <strong>TBA</strong>
+            <img src="/clock.svg" alt="" />
+            <span>Time</span>
+            <strong>1:30 PM – 3:30 PM</strong>
           </div>
           <div className="detail-card">
             <img src="/users.svg" alt="" />
             <span>Participants</span>
-            <strong>90</strong>
+            <strong>60</strong>
           </div>
         </div>
       </section>
@@ -88,12 +86,6 @@ export default function Home() {
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="content-section sessions-section" id="sessions">
-        <p className="section-label">The day in session</p>
-        <h2>Three rounds of <em>serious debate.</em></h2>
-        <img className="session-image" src="/session.webp" alt="Parliament session schedule" loading="lazy" />
       </section>
 
       <section className="score-section">
@@ -114,7 +106,7 @@ export default function Home() {
 
       <section className="prize-section" id="contact">
         <div className="prize-images">
-          <img src="/cash-prize.webp" alt="₹5,000 cash prize" loading="lazy" />
+          <img src="/cash-prize.webp" alt="₹1,500 cash prize" loading="lazy" />
         </div>
         <div className="prize-copy">
           <p className="prize-win-title">Win up to</p>
