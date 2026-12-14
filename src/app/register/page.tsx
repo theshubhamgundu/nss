@@ -20,7 +20,7 @@ const branches = [
 ];
 
 const sections = ["A", "B", "C", "D", "E", "F"];
-const years = ["1st Year", "2nd Year", "3rd Year", "4th Year"];
+const years = ["2nd Year", "3rd Year", "4th Year"];
 
 export default function RegisterPage() {
   const [fileName, setFileName] = useState("");
