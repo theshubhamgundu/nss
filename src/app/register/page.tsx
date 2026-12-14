@@ -35,6 +35,11 @@ export default function RegisterPage() {
 
     try {
       const formData = new FormData(event.currentTarget);
+      const utrId = String(formData.get("utrId") ?? "").trim();
+      if (!utrId) {
+        throw new Error("Please enter your UPI UTR / transaction ID.");
+      }
+
       const screenshot = formData.get("paymentScreenshot");
       if (!(screenshot instanceof File) || screenshot.size === 0) {
         throw new Error("Please upload your payment screenshot.");
@@ -54,6 +59,7 @@ export default function RegisterPage() {
         branch: formData.get("branch"),
         section: formData.get("section"),
         year: formData.get("year"),
+        utr_id: utrId,
         payment_screenshot_path: filePath,
         payment_amount: 50,
         payment_status: "submitted",
@@ -128,6 +134,15 @@ export default function RegisterPage() {
               </select>
             </label>
             <label className="screenshot-field">
+              UTR / Transaction ID
+              <input
+                type="text"
+                name="utrId"
+                placeholder="Enter 12-digit UPI UTR / transaction ID"
+                required
+              />
+            </label>
+            <label className="screenshot-field">
               Payment screenshot
               <span className="file-drop">
                 <input
@@ -142,7 +157,7 @@ export default function RegisterPage() {
               </span>
             </label>
             {error && <p className="registration-error" role="alert">{error}</p>}
-            <button className="shiny-cta registration-submit" type="submit" disabled={isSubmitting}><span>{isSubmitting ? "Submitting..." : "Submit screenshot"} <b>→</b></span></button>
+            <button className="shiny-cta registration-submit" type="submit" disabled={isSubmitting}><span>{isSubmitting ? "Submitting..." : "Submit registration"} <b>→</b></span></button>
           </form>
           )}
 

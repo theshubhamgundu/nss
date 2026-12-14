@@ -12,6 +12,7 @@ type Registration = {
   branch: string;
   section: string;
   year: string;
+  utr_id: string;
   payment_screenshot_path: string;
   payment_amount: number;
   payment_status: string;
@@ -87,7 +88,7 @@ export default function AdminPage() {
   }
 
   function downloadCsv() {
-    const headers = ["Name", "Contact", "Email", "Branch", "Section", "Year", "Payment Amount", "Payment Status", "Screenshot Path", "Submitted"];
+    const headers = ["Name", "Contact", "Email", "Branch", "Section", "Year", "UTR ID", "Payment Amount", "Payment Status", "Screenshot Path", "Submitted"];
     const rows = registrations.map((registration) => [
       registration.name,
       registration.contact_number,
@@ -95,6 +96,7 @@ export default function AdminPage() {
       registration.branch,
       registration.section,
       registration.year,
+      registration.utr_id,
       registration.payment_amount,
       registration.payment_status,
       registration.payment_screenshot_path,
@@ -137,8 +139,8 @@ export default function AdminPage() {
         {loading ? <p>Loading registrations...</p> : (
           <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Name</th><th>Contact</th><th>Email</th><th>Branch</th><th>Section</th><th>Year</th><th>Payment</th><th>Screenshot</th><th>Submitted</th></tr></thead>
-              <tbody>{registrations.map((registration) => <tr key={registration.id}><td>{registration.name}</td><td>{registration.contact_number}</td><td>{registration.email}</td><td>{registration.branch}</td><td>{registration.section}</td><td>{registration.year}</td><td>₹{registration.payment_amount} · {registration.payment_status}</td><td>{registration.screenshotUrl ? <a href={registration.screenshotUrl} target="_blank" rel="noreferrer">View</a> : "Unavailable"}</td><td>{new Date(registration.created_at).toLocaleString()}</td></tr>)}</tbody>
+              <thead><tr><th>Name</th><th>Contact</th><th>Email</th><th>Branch</th><th>Section</th><th>Year</th><th>UTR ID</th><th>Payment</th><th>Screenshot</th><th>Submitted</th></tr></thead>
+              <tbody>{registrations.map((registration) => <tr key={registration.id}><td>{registration.name}</td><td>{registration.contact_number}</td><td>{registration.email}</td><td>{registration.branch}</td><td>{registration.section}</td><td>{registration.year}</td><td>{registration.utr_id}</td><td>₹{registration.payment_amount} · {registration.payment_status}</td><td>{registration.screenshotUrl ? <a href={registration.screenshotUrl} target="_blank" rel="noreferrer">View</a> : "Unavailable"}</td><td>{new Date(registration.created_at).toLocaleString()}</td></tr>)}</tbody>
             </table>
             {!registrations.length && <p className="admin-empty">No registrations yet.</p>}
           </div>

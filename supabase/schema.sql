@@ -8,6 +8,7 @@ create table if not exists public.registrations (
   branch text not null,
   section text not null,
   year text not null,
+  utr_id text not null,
   payment_screenshot_path text not null,
   payment_amount integer not null default 50 check (payment_amount = 50),
   payment_status text not null default 'submitted'
@@ -32,6 +33,7 @@ create policy "Anyone can submit registrations"
   with check (
     payment_amount = 50
     and payment_status = 'submitted'
+    and length(trim(utr_id)) > 0
   );
 
 drop policy if exists "Authenticated admins can view registrations" on public.registrations;
