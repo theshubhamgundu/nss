@@ -12,12 +12,7 @@ type Registration = {
   branch: string;
   section: string;
   year: string;
-  utr_id: string;
-  payment_screenshot_path: string;
-  payment_amount: number;
-  payment_status: string;
   created_at: string;
-  screenshotUrl?: string;
 };
 
 export default function AdminPage() {
@@ -56,16 +51,11 @@ export default function AdminPage() {
   useEffect(() => {
     if (!signedIn) return;
     setLoading(true);
-    supabase.from("registrations").select("*").order("created_at", { ascending: false }).then(async ({ data, error: queryError }) => {
+    supabase.from("registrations").select("*").order("created_at", { ascending: false }).then(({ data, error: queryError }) => {
       if (queryError) {
         setError(queryError.message);
       } else {
-        const rows = (data ?? []) as Registration[];
-        const withScreenshots = await Promise.all(rows.map(async (registration) => {
-          const signed = await supabase.storage.from("payment-screenshots").createSignedUrl(registration.payment_screenshot_path, 3600);
-          return { ...registration, screenshotUrl: signed.data?.signedUrl };
-        }));
-        setRegistrations(withScreenshots);
+        setRegistrations((data ?? []) as Registration[]);
       }
       setLoading(false);
     });
@@ -99,10 +89,6 @@ export default function AdminPage() {
       "Branch",
       "Section",
       "Year",
-      "UTR ID",
-      "Payment Amount",
-      "Payment Status",
-      "Screenshot Path",
       "Submitted",
     ];
     const colCount = headers.length;
@@ -132,10 +118,6 @@ export default function AdminPage() {
         registration.branch,
         registration.section,
         registration.year,
-        registration.utr_id,
-        registration.payment_amount,
-        registration.payment_status,
-        registration.payment_screenshot_path,
         new Date(registration.created_at).toLocaleString(),
       ]);
       dataRow.eachCell((cell) => {
@@ -150,10 +132,6 @@ export default function AdminPage() {
       { width: 14 },
       { width: 10 },
       { width: 12 },
-      { width: 22 },
-      { width: 16 },
-      { width: 15 },
-      { width: 34 },
       { width: 22 },
     ];
 
@@ -213,8 +191,8 @@ export default function AdminPage() {
         {loading ? <p>Loading registrations...</p> : (
           <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Name</th><th>Contact</th><th>Email</th><th>Branch</th><th>Section</th><th>Year</th><th>UTR ID</th><th>Payment</th><th>Screenshot</th><th>Submitted</th></tr></thead>
-              <tbody>{registrations.map((registration) => <tr key={registration.id}><td>{registration.name}</td><td>{registration.contact_number}</td><td>{registration.email}</td><td>{registration.branch}</td><td>{registration.section}</td><td>{registration.year}</td><td>{registration.utr_id}</td><td>₹{registration.payment_amount} · {registration.payment_status}</td><td>{registration.screenshotUrl ? <a href={registration.screenshotUrl} target="_blank" rel="noreferrer">View</a> : "Unavailable"}</td><td>{new Date(registration.created_at).toLocaleString()}</td></tr>)}</tbody>
+              <thead><tr><th>Name</th><th>Contact</th><th>Email</th><th>Branch</th><th>Section</th><th>Year</th><th>Submitted</th></tr></thead>
+              <tbody>{registrations.map((registration) => <tr key={registration.id}><td>{registration.name}</td><td>{registration.contact_number}</td><td>{registration.email}</td><td>{registration.branch}</td><td>{registration.section}</td><td>{registration.year}</td><td>{new Date(registration.created_at).toLocaleString()}</td></tr>)}</tbody>
             </table>
             {!registrations.length && <p className="admin-empty">No registrations yet.</p>}
           </div>

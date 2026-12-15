@@ -23,7 +23,6 @@ const sections = ["A", "B", "C", "D", "E", "F"];
 const years = ["2nd Year", "3rd Year", "4th Year"];
 
 export default function RegisterPage() {
-  const [fileName, setFileName] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -35,22 +34,6 @@ export default function RegisterPage() {
 
     try {
       const formData = new FormData(event.currentTarget);
-      const utrId = String(formData.get("utrId") ?? "").trim();
-      if (!utrId) {
-        throw new Error("Please enter your UPI UTR / transaction ID.");
-      }
-
-      const screenshot = formData.get("paymentScreenshot");
-      if (!(screenshot instanceof File) || screenshot.size === 0) {
-        throw new Error("Please upload your payment screenshot.");
-      }
-
-      const filePath = `${crypto.randomUUID()}-${screenshot.name.replace(/[^a-zA-Z0-9._-]/g, "-")}`;
-      const upload = await supabase.storage.from("payment-screenshots").upload(filePath, screenshot, {
-        contentType: screenshot.type,
-        upsert: false,
-      });
-      if (upload.error) throw upload.error;
 
       const registration = await supabase.from("registrations").insert({
         name: formData.get("name"),
@@ -59,13 +42,8 @@ export default function RegisterPage() {
         branch: formData.get("branch"),
         section: formData.get("section"),
         year: formData.get("year"),
-        utr_id: utrId,
-        payment_screenshot_path: filePath,
-        payment_amount: 50,
-        payment_status: "submitted",
       });
       if (registration.error) {
-        await supabase.storage.from("payment-screenshots").remove([filePath]);
         throw registration.error;
       }
 
@@ -88,7 +66,7 @@ export default function RegisterPage() {
           <p>Raise your voice, make your argument count, and take your place in the house.</p>
         </div>
 
-        <div className={submitted ? "register-layout register-layout--submitted" : "register-layout"}>
+        <div className="register-layout register-layout--submitted">
           {submitted ? (
             <div className="registration-success">
               <p className="section-label">Registration complete</p>
@@ -133,46 +111,9 @@ export default function RegisterPage() {
                 {years.map((year) => <option key={year}>{year}</option>)}
               </select>
             </label>
-            <label className="screenshot-field">
-              UTR / Transaction ID
-              <input
-                type="text"
-                name="utrId"
-                placeholder="Enter 12-digit UPI UTR / transaction ID"
-                required
-              />
-            </label>
-            <label className="screenshot-field">
-              Payment screenshot
-              <span className="file-drop">
-                <input
-                  type="file"
-                  name="paymentScreenshot"
-                  accept="image/*"
-                  required
-                  onChange={(event) => setFileName(event.target.files?.[0]?.name ?? "")}
-                />
-                <strong>{fileName || "Drop screenshot here or click to upload"}</strong>
-                <small>PNG, JPG or JPEG</small>
-              </span>
-            </label>
             {error && <p className="registration-error" role="alert">{error}</p>}
-            <button className="shiny-cta registration-submit" type="submit" disabled={isSubmitting}><span>{isSubmitting ? "Submitting..." : "Submit registration"} <b>→</b></span></button>
+            <button className="shiny-cta registration-submit" type="submit" disabled={isSubmitting}><span>{isSubmitting ? "Submitting..." : "Complete registration"} <b>→</b></span></button>
           </form>
-          )}
-
-          {!submitted && (
-            <aside className="payment-card">
-              <p className="section-label">Complete your registration</p>
-              <h2>Registration fee<br /><em>₹50</em></h2>
-              <p>Scan the QR code or pay using the UPI ID below.</p>
-              <img className="registration-qr" src="/qr.jpeg" alt="Registration payment QR code" />
-              <p className="upi-label">UPI ID</p>
-              <strong className="upi-id">cnithinreddy07@okicici</strong>
-              <a className="shiny-cta upi-button" href="upi://pay?pa=cnithinreddy07%40okicici&pn=Parliament%202K26&am=50&cu=INR">
-                <span>Pay ₹50 with UPI <b>↗</b></span>
-              </a>
-            </aside>
           )}
         </div>
       </div>
