@@ -186,7 +186,7 @@ export default function AdminPage() {
     <main className="admin-page">
       <ResolveHeroBackground />
       <div className="admin-shell">
-        <div className="admin-toolbar"><div><p className="section-label">Parliament 2K26</p><h1>Registrations.</h1></div><div className="admin-actions"><button className="admin-download" onClick={downloadExcel} disabled={!registrations.length}>Download Excel</button><button className="admin-signout" onClick={signOut}>Sign out</button></div></div>
+        <div className="admin-toolbar"><div><p className="section-label">Parliament 2K26</p><h1>Registrations.</h1></div><div className="admin-actions">{!loading && <span className="admin-count">{registrations.length} registered</span>}<button className="admin-download" onClick={downloadExcel} disabled={!registrations.length}>Download Excel</button><button className="admin-signout" onClick={signOut}>Sign out</button></div></div>
         {error && <p className="registration-error">{error}</p>}
         {loading ? <p>Loading registrations...</p> : (
           <div className="admin-table-wrap">
