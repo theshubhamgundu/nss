@@ -1,5 +1,4 @@
 import ResolveHeroBackground from "@/components/ResolveHeroBackground";
-import ShinyButton from "@/components/ShinyButton";
 
 const teams = [
   ["Ruling Party", "25 SEATS", "Present and defend the Digital Youth Protection and Responsible Social Media Regulation Bill, 2026, with the objective of getting the bill passed.", "🏛️"],
@@ -29,7 +28,7 @@ export default function Home() {
         <p className="hero-tagline">Debate <i>|</i> Discuss <i>|</i> Decide</p>
         <p className="hero-intro">Your voice. Your argument. Your decision.</p>
         <div className="hero-actions">
-          <ShinyButton href="/register">Register now <span>→</span></ShinyButton>
+          <span className="shiny-cta shiny-cta--closed" aria-disabled="true"><span>Registrations Closed</span></span>
         </div>
         <div className="event-marquee" aria-label="Parliament event highlights">
           <div className="event-marquee-track">

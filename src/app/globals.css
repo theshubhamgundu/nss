@@ -37,6 +37,7 @@ a { color: inherit; text-decoration: none; }
 .shiny-cta { animation: shiny-gradient 3s linear infinite; background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--shiny-angle), transparent 5%, #4f7dff 10%, #fff 15%, #4f7dff 20%, transparent 25%) border-box; border: 1px solid transparent; border-radius: 360px; box-shadow: inset 0 0 0 1px #1a1818, 0 0 14px rgba(79, 125, 255, .45); color: #fff; font-size: 16px; font-weight: 700; letter-spacing: .08em; min-width: 190px; overflow: hidden; padding: 16px 28px; position: relative; text-align: center; text-transform: uppercase; }
 .shiny-cta::after { animation: shiny-shimmer 3s linear infinite; background: linear-gradient(-50deg, transparent, rgba(79, 125, 255, .7), transparent); content: ""; inset: 0; mask-image: radial-gradient(circle at bottom, transparent 35%, #000); pointer-events: none; position: absolute; }
 .shiny-cta span { position: relative; z-index: 1; }
+.shiny-cta--closed { cursor: default; opacity: .82; }
 @property --shiny-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 @keyframes shiny-gradient { to { --shiny-angle: 360deg; } }
 @keyframes shiny-shimmer { to { transform: rotate(360deg); } }
